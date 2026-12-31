@@ -36,70 +36,70 @@ function rows(s,txt,o){let fs=o.fs,lh=o.lh,n=o.n;
  for(let i=0;i<n;i++){const c=Array.isArray(o.c)?o.c[i%o.c.length]:o.c;
   const r=el(s.pg,'row',{top:(110+(o.month?120:o.y)+i*lh)+'px',fontSize:fs+'px',color:c},Array(o.rep||6).fill(txt).join(' '));const sg=i%2?1:-1;
   if(o.fill&&i==o.fill.i)Object.assign(r.style,{color:'transparent',backgroundImage:`url(img/${o.fill.im}.jpg)`,backgroundSize:o.fill.size,backgroundPosition:o.fill.pos,webkitBackgroundClip:'text',lineHeight:1,marginTop:-fs*.1+'px'});
-  const T=s.t0+(o.mid||.9);P(t=>{r.style.transform=`translateX(${i==full?90+(o.x0||66)-(t-T)*(o.v0||22):-(o.off||300)+sg*(t-T)*(o.v||110)-(i%2?(o.sh||240):0)}px)`})}}
+  const T=s.t0+(o.mid||.9);P(t=>{r.style.transform=`translateX(${i==full?90+(o.x0||66)-(t-T)*(o.v0||22):-(o.off||300)+sg*(t-T)*(o.month?(o.v||110)*.5:(o.v||110))-(i%2?(o.sh||240):0)}px)`})}}
 function card(s,im,x,y,w,h,r,at,o={}){const c=el(s,'card',{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});const id=sid++;
  const I=o.vid?el(c,'im'):el(c,'im',{backgroundImage:`url(img/${im}.jpg)`,backgroundPosition:o.pos||'center'});if(o.z)I.style.backgroundSize=o.z;
  if(o.tape!==0)el(c,'tape',{left:(w/2-105+(o.tx||0))+'px',top:'-30px',transform:`rotate(${o.tr||-4}deg)`});
- if(o.vid){const im=new Image;im.style.cssText='width:100%;height:100%;object-fit:cover';I.append(im);s.vid=im;P(t=>{const f=Math.max(1,Math.min(84,1+Math.round((t-s.t0+.3)*30)));im.src=V[f-1].src;s.dec=im})}
+ if(o.vid){const im=new Image;im.style.cssText='width:100%;height:100%;object-fit:cover';I.append(im);s.vid=im;P(t=>{const f=Math.max(1,Math.min(105,1+Math.round((t-s.t0+.3)*30)));im.src=V[f-1].src;s.dec=im})}
  const from=o.from||[0,0];
  P(t=>{const q=(t-at)/.26;c.style.opacity=q<=0?0:1;const k=back(q),d=1-k;const life=t-at;
-  c.style.transform=`translate(${from[0]*d}px,${from[1]*d}px) rotate(${r+d*(o.spin||14)+boil(id,t,.5)}deg) scale(${1+d*.55+life*.008})`});return c}
+  c.style.transform=`translate(${from[0]*d}px,${from[1]*d}px) rotate(${r+d*(o.spin||14)+boil(id,t,.5)}deg) scale(${1+d*.55+life*.014})`});return c}
 function low(s,bg,h,r,at){const l=el(s,'low',{background:bg,height:(h+120)+'px'});el(l,'tape',{left:'1060px',top:'-28px',transform:'rotate(-3deg)'});
- P(t=>{const d=1-back((t-at)/.35);l.style.transform=`translateY(${d*(h+300)}px) rotate(${r+d*3}deg)`});return l}
+ P(t=>{const d=1-back((t-at)/.35);l.style.visibility=t<at?'hidden':'visible';l.style.transform=`translateY(${d*(h+300)}px) rotate(${r+d*3}deg)`});return l}
 function line(s,html,y,at,o={}){const l=el(s,'ln',{top:y+'px',fontSize:(o.fs||124)+'px',color:o.c||C.ink,left:(o.x||72)+'px'},html.replace(/\[(.*?)\]/g,(m,a)=>`<span class=hl><i style="background:${o.h||'#f29ab6'}"></i>${a}</span>`));
  const hl=l.querySelectorAll('i');const id=sid++;l.dataset.fit=1;
  P(t=>{const q=(t-at)/.22,d=1-back(q);l.style.opacity=q<=0?0:1;l.style.transform=`translateY(${d*60}px) rotate(${-1.2+d*4+boil(id,t,.25)}deg)`;hl.forEach(h=>h.style.transform=`scaleX(${out((t-at-.18)/.3)}) rotate(-.6deg)`)});return l}
 function tag(s,h,x,y,r,at,o={}){const g=el(s,'tag',{left:x+'px',top:y+'px',...o},h);const id=sid++;P(t=>{const q=(t-at)/.22,d=1-back(q);g.style.opacity=q<=0?0:1;g.style.transform=`rotate(${r+d*-16+boil(id,t,.6)}deg) scale(${1+d*.7})`});return g}
-const V=[...Array(84)].map((_,i)=>{const m=new Image;m.src=`bike/${String(i+1).padStart(3,'0')}.jpg`;return m});
+const V=[...Array(105)].map((_,i)=>{const m=new Image;m.src=`bike/${String(i+1).padStart(3,'0')}.jpg`;return m});
 const L=[-1,0],R=[1,0],U=[0,1],D=[0,-1];let s;
 // 0 hook
 s=scene(0,2,C.y,-2,U);rows(s,'2026',{n:7,y:-60,lh:292,fs:380,c:[C.hot,C.ink],off:200,v:90,sh:260,fill:{i:1,im:'fucsia',size:'1250px auto',pos:'-190px 40%'}});
 card(s,'ramo',250,520,620,620,-5,-1,{});tag(s,'O nosso ano, em ramos <b style="color:#FA2A71">↘</b>',66,1200,-4,-1,{fontSize:'68px',padding:'28px 34px'});
 // fev
-s=scene(2,4,C.hot,1.4,R);rows(s,'Fevereiro',{month:1,c:C.p});
-card(s,'valentim',90,350,720,720,-4,2.05,{from:[-500,0]});card(s,'chao',520,720,450,450,6,2.5,{from:[500,200],tr:5});
-low(s,C.p,730,-1.6,2.1);line(s,'São Valentim.',1260,2.25);line(s,'[Mãos calejadas.]',1392,2.5,{h:C.y,fs:118});
+O=0;s=scene(2,5,C.hot,1.4,R);rows(s,'Fevereiro',{month:1,c:C.p});
+card(s,'valentim',90,350,720,720,-4,2.05,{from:[-500,0]});card(s,'chao',520,720,450,450,6,3,{from:[500,200],tr:5});
+low(s,C.p,730,-1.6,2.1);line(s,'São Valentim.',1260,2.25);line(s,'[Mãos calejadas.]',1392,3,{h:C.y,fs:118});
 // mar
-s=scene(4,6,C.sky,-1.4,L);rows(s,'Março',{month:1,c:C.y});
-card(s,'tulipas2',340,330,620,620,5,4.05,{from:[500,0]});card(s,'tulipas',80,550,540,700,-5,4.5,{from:[-500,200],tr:3});
-low(s,C.b,730,1.3,4.1);line(s,'Tulipas até',1262,4.25,{fs:136});line(s,'à [last call.]',1400,4.5,{fs:136,h:'#f29ab6'});
+O=1;s=scene(4,7,C.sky,-1.4,L);rows(s,'Março',{month:1,c:C.y});
+card(s,'tulipas2',340,330,620,620,5,4.05,{from:[500,0]});card(s,'tulipas',80,550,540,700,-5,5,{from:[-500,200],tr:3});
+low(s,C.b,730,1.3,4.1);line(s,'Tulipas até',1262,4.25,{fs:136});line(s,'à [last call.]',1400,5,{fs:136,h:'#f29ab6'});
 // abr
-s=scene(6,8,C.p,1.5,U);rows(s,'Abril',{month:1,c:C.red});
+O=2;s=scene(6,9,C.p,1.5,U);rows(s,'Abril',{month:1,c:C.red});
 card(s,'chuva',165,320,730,950,-3,6.05,{from:[0,-500],pos:'50% 10%'});
-low(s,C.y,730,-1.5,6.1);line(s,'Abril,',1262,6.25,{fs:142});line(s,'[ramos mil.]',1402,6.5,{fs:142,h:'#fff'});
+low(s,C.y,730,-1.5,6.1);line(s,'Abril,',1262,6.25,{fs:142});line(s,'[ramos mil.]',1402,7,{fs:142,h:'#fff'});
 // bike
-s=scene(8,10,C.ink,-1.6,R);rows(s,'Sempre a rodar',{month:1,c:[C.p,C.hot],v:260});
+O=3;s=scene(8,11,C.ink,-1.6,R);rows(s,'Sempre a rodar',{month:1,c:[C.p,C.hot],v:260});
 card(s,0,100,360,850,870,3,8.02,{vid:1,from:[700,0]});
-low(s,C.w,730,1.4,8.1);line(s,'Flores frescas.',1262,8.25,{fs:122});line(s,'[Pernas cansadas.]',1392,8.5,{fs:110,h:'#f29ab6'});
+low(s,C.w,730,1.4,8.1);line(s,'Flores frescas.',1262,8.25,{fs:122});line(s,'[Pernas cansadas.]',1392,9,{fs:110,h:'#f29ab6'});
 // jun
-s=scene(10,12,'#ff8fc7',1.3,L);rows(s,'Junho',{month:1,c:C.vin});
+O=4;s=scene(10,13,'#ff8fc7',1.3,L);rows(s,'Junho',{month:1,c:C.vin});
 card(s,'neon',110,360,830,830,-3.5,10.05,{from:[0,-600]});
-low(s,C.y,730,-1.4,10.1);line(s,'11 anos',1236,10.25,{fs:186,h:'#fff'});line(s,'[de flores frescas.]',1424,10.5,{fs:102,h:'#fff'});
+low(s,C.y,730,-1.4,10.1);line(s,'11 anos',1236,10.25,{fs:186,h:'#fff'});line(s,'[de flores frescas.]',1424,11,{fs:102,h:'#fff'});
 // jul
-s=scene(12,14,C.red,-1.5,D);rows(s,'Julho',{month:1,c:C.p});
+O=5;s=scene(12,15,C.red,-1.5,D);rows(s,'Julho',{month:1,c:C.p});
 card(s,'verao',180,320,710,930,4,12.05,{from:[600,0],pos:'50% 70%'});
-low(s,C.b,730,1.5,12.1);line(s,'Casamentos',1262,12.25,{fs:142});line(s,'a [34 °C.]',1402,12.5,{fs:142,h:C.y});
+low(s,C.b,730,1.5,12.1);line(s,'Casamentos',1262,12.25,{fs:142});line(s,'a [34 °C.]',1402,13,{fs:142,h:C.y});
 // ago
-s=scene(14,16,'#35b1cf',1.4,R);rows(s,'Agosto',{month:1,c:'#fff'});
+O=6;s=scene(14,17,'#35b1cf',1.4,R);rows(s,'Agosto',{month:1,c:'#fff'});
 card(s,'ferias',120,350,830,830,-3,14.05,{from:[-600,0]});
-low(s,C.p,730,-1.4,14.1);line(s,'A florista',1262,14.25,{fs:142});line(s,'[foi de férias.]',1402,14.5,{fs:134,h:C.y});
+low(s,C.p,730,-1.4,14.1);line(s,'A florista',1262,14.25,{fs:142});line(s,'[foi de férias.]',1402,15,{fs:134,h:C.y});
 // set
-s=scene(16,18,C.vin,-1.4,U);rows(s,'Setembro',{month:1,c:'#ff8fc7'});
-card(s,'fucsia',90,350,560,740,-5,16.05,{from:[-500,0]});card(s,'outono2',470,590,500,640,5,16.5,{from:[500,200],tr:5});
-low(s,C.y,730,1.4,16.1);line(s,'Olá, Margem Sul!',1262,16.25,{fs:118});line(s,'[Que saudades!]',1396,16.5,{fs:128,h:'#fff'});
+O=7;s=scene(16,19,C.vin,-1.4,U);rows(s,'Setembro',{month:1,c:'#ff8fc7'});
+card(s,'fucsia',90,350,560,740,-5,16.05,{from:[-500,0]});card(s,'outono2',470,590,500,640,5,17,{from:[500,200],tr:5});
+low(s,C.y,730,1.4,16.1);line(s,'Olá, Margem Sul!',1262,16.25,{fs:118});line(s,'[Que saudades!]',1396,17,{fs:128,h:'#fff'});
 // out
-s=scene(18,20,'#ff8a1f',1.4,L);rows(s,'Outubro',{month:1,c:[C.vin,C.p]});
-card(s,'tropical',90,340,560,740,-5,18.05,{from:[-500,0]});card(s,'outono',450,660,550,550,5,18.5,{from:[500,200],tr:5});
-low(s,C.w,730,-1.4,18.1);line(s,'Outono em Lisboa:',1266,18.25,{fs:108});line(s,'[castanhas na praia.]',1392,18.5,{fs:100,h:C.y});
+O=8;s=scene(18,21,'#ff8a1f',1.4,L);rows(s,'Outubro',{month:1,c:[C.vin,C.p]});
+card(s,'tropical',90,340,560,740,-5,18.05,{from:[-500,0]});card(s,'outono',450,660,550,550,5,19,{from:[500,200],tr:5});
+low(s,C.w,730,-1.4,18.1);line(s,'Outono em Lisboa:',1266,18.25,{fs:108});line(s,'[castanhas na praia.]',1392,19,{fs:100,h:C.y});
 // nov
-s=scene(20,22,C.ink,-1.5,D);rows(s,'Novembro',{month:1,c:C.red});
+O=9;s=scene(20,23,C.ink,-1.5,D);rows(s,'Novembro',{month:1,c:C.red});
 card(s,'natal',170,320,720,940,-3.5,20.05,{from:[0,-600],pos:'50% 60%'});
-low(s,C.p,730,1.4,20.1);line(s,'Já cheira',1262,20.25,{fs:142});line(s,'[a Natal.]',1402,20.5,{fs:142,h:'#fff'});
+low(s,C.p,730,1.4,20.1);line(s,'Já cheira',1262,20.25,{fs:142});line(s,'[a Natal.]',1402,21,{fs:142,h:'#fff'});
 // dez
-s=scene(22,24,'#1f7a4d',1.4,R);rows(s,'Dezembro',{month:1,c:C.p});
-card(s,'cesto',80,340,620,620,-4,22.05,{from:[-600,0],pos:'52% 50%'});card(s,'coroa',440,690,560,520,5,22.5,{from:[500,200],tr:5,pos:'54% 50%'});
-low(s,C.y,730,-1.4,22.1);line(s,'O pinheiro',1262,22.25,{fs:136});line(s,'[não cabe no cesto.]',1404,22.5,{fs:106,h:'#fff'});
-O=4;
+O=10;s=scene(22,25,'#1f7a4d',1.4,R);rows(s,'Dezembro',{month:1,c:C.p});
+card(s,'cesto',80,340,620,620,-4,22.05,{from:[-600,0],pos:'52% 50%'});card(s,'coroa',440,690,560,520,5,23,{from:[500,200],tr:5,pos:'54% 50%'});
+low(s,C.y,730,-1.4,22.1);line(s,'O pinheiro',1262,22.25,{fs:136});line(s,'[não cabe no cesto.]',1404,23,{fs:106,h:'#fff'});
+O=15;
 // ano
 s=scene(20,24,C.b,-1.6,U);const r26=rows(s,'2026',{n:7,y:-60,lh:292,fs:380,c:'#b9c9d3',off:200,v:40,sh:260});
 const adeus=tag(s,'Adeus, 2026.',150,800,-5,20.25,{fontSize:'112px',padding:'44px 52px',letterSpacing:'-.045em'});
@@ -110,11 +110,11 @@ tag(s,'ano novo!',150,800,3,22.0,{fontSize:'170px',padding:'34px 48px 48px',lett
 const pc=[C.hot,C.p,'#fff',C.red,'#d48fb4',C.sky,'#86cd91'];for(let i=0;i<46;i++){const p=el(s,'pt',{background:pc[i%7],borderRadius:'60% 0 60% 0',boxShadow:'0 4px 6px rgba(23,59,41,.2)'});const x0=rnd(i+1)*1080,v=420+rnd(i+50)*420,dl=rnd(i+90)*1.3,ph=rnd(i+7)*6;
  P(t=>{const q=t-21.7-dl;p.style.opacity=q>0?1:0;p.style.transform=`translate(${x0+Math.sin(q*3+ph)*60}px,${-90+q*v}px) rotate(${q*160+ph*60}deg) scaleX(${.55+.45*Math.cos(q*5+ph)}) scale(${.7+rnd(i+30)*.8})`})}
 // site novo
-O=0;s=scene(28,31,'#e79cc4',1.4,R);rows(s,'saudadeflores.com',{month:1,c:[C.ink,'#fff'],v:160});
+O=11;s=scene(28,31,'#e79cc4',1.4,R);rows(s,'saudadeflores.com',{month:1,c:[C.ink,'#fff'],v:160});
 {const c=card(s,'site',240,320,600,900,-3,28.05,{from:[0,700]});c.style.background=C.ink;c.style.borderRadius='48px';c.style.padding='16px';const I=c.firstChild;I.style.borderRadius='34px';I.style.backgroundSize='568px auto';
  const io=x=>{x=cl(x);return x*x*(3-2*x)};P(t=>{I.style.backgroundPosition=`0 ${-(io((t-28.75)/.8)*760+io((t-29.75)/.9)*830)}px`})}
 low(s,C.y,730,-1.4,28.1);line(s,'Ano novo,',1262,28.3,{fs:142});line(s,'[site novo.]',1402,28.6,{fs:142,h:'#fff'});
-O=7;
+O=18;
 // fim
 s=scene(24,29,C.w,-.8,U);
 const pk=el(s,'low',{background:C.p,height:'1010px',bottom:'-150px'});el(pk,'tape',{left:'340px',top:'-28px',transform:'rotate(-3deg)'});pk.style.transform='rotate(-1.4deg)';
